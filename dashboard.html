@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Photo Manager - Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📸 SMS Photo Manager</h1>
+            <nav>
+                <a href="index.html">Weather App</a>
+                <a href="dashboard.html" class="active">Photo Dashboard</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Phone Number Management Section -->
+            <section class="card">
+                <h2>📱 Manage Phone Numbers</h2>
+
+                <div class="add-phone-form">
+                    <input
+                        type="tel"
+                        id="phoneInput"
+                        placeholder="Enter phone number (e.g., +1234567890)"
+                        pattern="^\+?[1-9]\d{1,14}$"
+                    >
+                    <input
+                        type="text"
+                        id="nameInput"
+                        placeholder="Name (optional)"
+                    >
+                    <button onclick="addPhoneNumber()" class="btn-primary">Add Number</button>
+                </div>
+
+                <div id="phoneList" class="phone-list">
+                    <!-- Phone numbers will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Send Photo Request Section -->
+            <section class="card">
+                <h2>📤 Request Photos</h2>
+
+                <div class="request-form">
+                    <label for="recipientSelect">Send to:</label>
+                    <select id="recipientSelect">
+                        <option value="">Select a phone number...</option>
+                    </select>
+
+                    <label for="messageText">Message:</label>
+                    <textarea
+                        id="messageText"
+                        rows="4"
+                        placeholder="Enter your message requesting photos..."
+                    >Hi! Could you please send me some photos? Just reply to this message with the images. Thanks!</textarea>
+
+                    <button onclick="sendPhotoRequest()" class="btn-primary">Send Request</button>
+                </div>
+
+                <div id="sendStatus" class="status-message"></div>
+            </section>
+
+            <!-- Photo Gallery Section -->
+            <section class="card">
+                <h2>🖼️ Photo Gallery</h2>
+
+                <div class="gallery-controls">
+                    <label for="filterPhone">Filter by phone:</label>
+                    <select id="filterPhone" onchange="filterGallery()">
+                        <option value="">All Photos</option>
+                    </select>
+
+                    <button onclick="refreshGallery()" class="btn-secondary">🔄 Refresh</button>
+                </div>
+
+                <div id="galleryStats" class="stats">
+                    <span id="totalPhotos">Total: 0 photos</span>
+                    <span id="totalSenders">From: 0 senders</span>
+                </div>
+
+                <div id="photoGallery" class="photo-gallery">
+                    <!-- Photos will be loaded here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for viewing full-size images -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="modalCaption"></div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
