@@ -19,7 +19,12 @@ A combined application featuring:
 - **Automatic Cloud Upload**: Photos are automatically saved to AWS S3
 - **Organized Storage**: Photos are stored with timestamps and sender information
 - **Instant Confirmation**: Receive SMS confirmation when photos are saved
-- **API Access**: View and list uploaded photos via REST API
+- **Management Dashboard**: Web interface to manage contacts and view photos
+- **Phone Number Management**: Add, view, and delete phone numbers
+- **Outbound Messaging**: Send photo requests to contacts
+- **Photo Gallery**: View all received photos organized by sender
+- **Filtering**: Filter photos by phone number
+- **API Access**: RESTful API for programmatic access
 
 ## Setup
 
@@ -120,20 +125,33 @@ ngrok http 3000
    - Precipitation amount
    - 7-day forecast with high/low temperatures
 
-### SMS Photo Storage
+### SMS Photo Storage Dashboard
 
-1. **Text your Twilio number**: Send a text message with one or more photos to your configured Twilio phone number
+1. **Access the dashboard**: Visit http://localhost:3000/dashboard.html
 
-2. **Automatic processing**: The system will:
-   - Receive your MMS message
-   - Download all attached photos
-   - Upload them to your AWS S3 bucket
-   - Send you a confirmation SMS with the saved filenames
+2. **Manage phone numbers**:
+   - Add phone numbers with optional names
+   - View all registered contacts
+   - See photo count for each contact
+   - Delete contacts as needed
 
-3. **Access your photos**:
-   - Photos are stored in S3 at: `s3://your-bucket/sms-photos/`
-   - Visit http://localhost:3000/api/photos to see a list of all uploaded photos
-   - Download from S3 using AWS CLI or Console
+3. **Request photos**:
+   - Select a contact from the dropdown
+   - Type your message (or use the default template)
+   - Click "Send Request" to text them
+   - They'll receive your message and can reply with photos
+
+4. **View photo gallery**:
+   - Browse all received photos
+   - Filter by phone number/sender
+   - Click on any photo to view full size
+   - See sender name, date, and filename for each photo
+
+5. **Receive photos** (automatic):
+   - When someone texts a photo to your Twilio number
+   - The system automatically saves it to S3
+   - Photo appears in the dashboard gallery
+   - Sender receives a confirmation SMS
 
 ## Files
 
@@ -142,11 +160,17 @@ ngrok http 3000
 - `styles.css` - CSS styling and responsive design
 - `script.js` - JavaScript for fetching and displaying weather data
 
+### Frontend (SMS Dashboard)
+- `dashboard.html` - Photo management dashboard interface
+- `dashboard.css` - Dashboard styling and responsive design
+- `dashboard.js` - Dashboard JavaScript for API interactions
+
 ### Backend (SMS Photo Storage)
-- `server.js` - Express server with SMS webhook and S3 integration
+- `server.js` - Express server with SMS webhook, S3 integration, and REST API
 - `package.json` - Node.js dependencies and scripts
 - `.env.example` - Environment variables template
 - `.env` - Your configuration (create from .env.example, not tracked in git)
+- `data/` - Local storage for phone numbers and photo metadata (auto-created)
 
 ## Technologies Used
 
